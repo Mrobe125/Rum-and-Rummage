@@ -80,6 +80,8 @@ public class EnemyHealth : MonoBehaviour
 
         if (TryGetComponent(out PirateRangedAI rangedAI))
             rangedAI.enabled = false;
+        if (TryGetComponent(out BeastChargeAI beastAI))
+            beastAI.enabled = false;
 
         if (TryGetComponent(out NavMeshAgent agent))
             agent.enabled = false;

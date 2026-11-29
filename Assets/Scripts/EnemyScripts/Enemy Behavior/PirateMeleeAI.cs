@@ -94,7 +94,7 @@ public class PirateMeleeAI : MonoBehaviour
         }
 
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
-        if (distanceToPlayer <= enemyData.attackRange)
+        if (distanceToPlayer <= enemyData.meleeAttackRange)
         {
             agent.ResetPath();
             currentState = AIState.Attack;
@@ -130,8 +130,8 @@ public class PirateMeleeAI : MonoBehaviour
     {
         float distanceToPlayer = Vector3.Distance(transform.position, player.position);
 
-        // Return to Chase if the player steps out of melee range or breaks sight
-        if (distanceToPlayer > enemyData.attackRange * 1.15f || !CanSeePlayer())
+        // Return to Chase if the player steps out of melee range or breaks line of sight
+        if (distanceToPlayer > enemyData.meleeAttackRange * 1.15f || !CanSeePlayer())
         {
             currentState = AIState.Chase;
             return;
