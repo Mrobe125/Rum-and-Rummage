@@ -9,10 +9,9 @@ public class EnemyAIController : MonoBehaviour
     [Header("Stats")]
     public EnemyStats stats;
 
-
     [Header("Configuration")]
     public AIState currentState = AIState.Patrol;
-    public bool canPatrol = true; // False for Charging Beasts
+    public bool canPatrol = true;
     public float detectionRange = 15f;
     public float attackRange = 2f;
     public float searchDuration = 4f;
@@ -59,7 +58,7 @@ public class EnemyAIController : MonoBehaviour
     protected virtual void HandlePatrol()
     {
         if (CanSeePlayer()) { currentState = AIState.Chase; return; }
-        if (patrolPoints.Length == 0) return;
+        if (patrolPoints == null || patrolPoints.Length == 0) return;
 
         if (!agent.pathPending && agent.remainingDistance <= agent.stoppingDistance)
         {
@@ -74,7 +73,8 @@ public class EnemyAIController : MonoBehaviour
         {
             lastKnownPosition = player.position;
             searchTimer = searchDuration;
-            agent.SetDestination(lastKnownPosition);
+            if (stats == null || !stats.isStationary)
+                agent.SetDestination(lastKnownPosition);
             currentState = AIState.Search;
             return;
         }
@@ -87,12 +87,18 @@ public class EnemyAIController : MonoBehaviour
             return;
         }
 
+        // Stationary enemies stay put and wait for player to enter attackRange
+        if (stats != null && stats.isStationary)
+        {
+            agent.ResetPath();
+            return;
+        }
+
         agent.SetDestination(player.position);
     }
 
     protected virtual void HandleAttack()
     {
-        // Override in subclasses: Melee swing, Ranged projectile + LoS, or Beast charge dash
         float dist = Vector3.Distance(transform.position, player.position);
         if (dist > attackRange * 1.15f)
         {
