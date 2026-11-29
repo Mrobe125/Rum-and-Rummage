@@ -381,7 +381,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1476744787544046, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_Name
-      value: SM_Chr_Pirate_Deckhand_01 (1)
+      value: Pirate Melee
       objectReference: {fileID: 0}
     - target: {fileID: 1476744787544046, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_Layer
@@ -2939,7 +2939,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1476744787544046, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_Name
-      value: SM_Chr_Pirate_Deckhand_01 (2)
+      value: Range Pirate
       objectReference: {fileID: 0}
     - target: {fileID: 1476744787544046, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_Layer
@@ -3107,7 +3107,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4712968368547324, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -10.86
+      value: -17.65
       objectReference: {fileID: 0}
     - target: {fileID: 4712968368547324, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3115,7 +3115,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4712968368547324, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 9.98
+      value: 25.24
       objectReference: {fileID: 0}
     - target: {fileID: 4712968368547324, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       propertyPath: m_LocalRotation.w
@@ -3188,7 +3188,7 @@ PrefabInstance:
       addedObject: {fileID: 1277168076}
     - targetCorrespondingSourceObject: {fileID: 1476744787544046, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1277168075}
+      addedObject: {fileID: 1277168080}
   m_SourcePrefab: {fileID: 100100000, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
 --- !u!4 &1277168073 stripped
 Transform:
@@ -3200,27 +3200,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1476744787544046, guid: 49ac357957687384faf420f2a6659fc1, type: 3}
   m_PrefabInstance: {fileID: 1277168072}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1277168075
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1277168074}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cc0859c0baff46141ba2d8de98b3933a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enemyData: {fileID: 11400000, guid: b0da57ef235b1904886867b1e1a4d949, type: 2}
-  attackPoint: {fileID: 1219460546}
-  playerLayer:
-    serializedVersion: 2
-    m_Bits: 256
-  patrolPoints:
-  - {fileID: 523484555}
-  - {fileID: 87327462}
-  currentState: 0
 --- !u!195 &1277168076
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -3265,7 +3244,7 @@ CapsuleCollider:
   m_Radius: 0.5
   m_Height: 1.75
   m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
+  m_Center: {x: 0, y: 0.94, z: 0}
 --- !u!114 &1277168078
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3282,6 +3261,24 @@ MonoBehaviour:
   damageFlashDuration: 0.2
   coinBagPrefab: {fileID: 280168973659150906, guid: e9ad15fe0994ccb4b8fdfecb6bb3e7d7, type: 3}
   dropPoint: {fileID: 845484346}
+--- !u!114 &1277168080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1277168074}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c86a68c68db9a24b812224873ffe5b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enemyData: {fileID: 11400000, guid: 447d9074aba7b3445b8e4f7ddbca36e5, type: 2}
+  firePoint: {fileID: 1219460546}
+  patrolPoints:
+  - {fileID: 87327462}
+  - {fileID: 523484555}
+  currentState: 0
 --- !u!4 &1313825838 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 492708, guid: 38a5a111ef2259e4ea7ab86844830372, type: 3}

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 504e8378ebc5e6546b9cad53513cc3fe, type: 3}
+  m_Name: Musket Pirate
+  m_EditorClassIdentifier: 
+  enemyName: Pirate Musket Grunt
+  maxHealth: 3
+  moveSpeed: 3.5
+  detectionRange: 20
+  fleeSpeed: 4.5
+  attackRange: 2
+  searchDuration: 4
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 1024
+  minDamage: 1
+  maxDamage: 2
+  attackCooldown: 1.5
+  hitRadius: 15
+  projectilePrefab: {fileID: 3609423002586665365, guid: a5ccaf384771b8844b892fc697c6a49b, type: 3}
+  projectileSpeed: 20
+  minAttackRange: 10
+  maxAttackRange: 20
+  retreatTargetRange: 16

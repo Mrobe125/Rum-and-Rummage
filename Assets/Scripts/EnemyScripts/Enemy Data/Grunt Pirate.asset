@@ -16,6 +16,7 @@ MonoBehaviour:
   maxHealth: 5
   moveSpeed: 3.5
   detectionRange: 5
+  fleeSpeed: 4.5
   attackRange: 2
   searchDuration: 4
   obstacleLayer:
@@ -25,3 +26,8 @@ MonoBehaviour:
   maxDamage: 2
   attackCooldown: 1.5
   hitRadius: 1.2
+  projectilePrefab: {fileID: 3609423002586665365, guid: a5ccaf384771b8844b892fc697c6a49b, type: 3}
+  projectileSpeed: 20
+  minAttackRange: 5
+  maxAttackRange: 15
+  retreatTargetRange: 16
