@@ -15,7 +15,7 @@ MonoBehaviour:
   enemyName: Pirate Cutlass Grunt
   maxHealth: 5
   moveSpeed: 3.5
-  detectionRange: 15
+  detectionRange: 5
   attackRange: 2
   searchDuration: 4
   obstacleLayer:
