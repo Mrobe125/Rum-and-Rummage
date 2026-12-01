@@ -1,11 +1,18 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerCombat : MonoBehaviour
 {
+    [Header("Input")]
     [SerializeField] private InputActionReference attackAction;
+
+    [Header("Combat")]
     [SerializeField] private WeaponAttack weaponAttack;
     [SerializeField] private float heavyHoldDuration = 0.35f;
+
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
 
     private float nextAttackTime;
     private float pressStartTime;
@@ -34,6 +41,7 @@ public class PlayerCombat : MonoBehaviour
 
         pressStartTime = Time.time;
         isCharging = true;
+
         Debug.Log("Attack button pressed (charging...)");
     }
 
@@ -47,10 +55,31 @@ public class PlayerCombat : MonoBehaviour
         float heldTime = Time.time - pressStartTime;
         bool isHeavy = heldTime >= heavyHoldDuration;
 
-        string attackType = isHeavy ? "HEAVY" : "LIGHT";
-        Debug.Log($"[{attackType} ATTACK] Held for {heldTime:F2}s (Threshold: {heavyHoldDuration}s)");
+        if (isHeavy)
+        {
+            animator.SetBool("IsHeavyAttacking", true);
+            Debug.Log("[HEAVY ATTACK]");
+        }
+        else
+        {
+            animator.SetBool("IsLightAttacking", true);
+            Debug.Log("[LIGHT ATTACK]");
+        }
 
         weaponAttack.Attack(isHeavy);
+
         nextAttackTime = Time.time + weaponAttack.GetCooldown(isHeavy);
+    }
+
+    // Called using an Animation Event at the end of the light attack.
+    public void EndLightAttack()
+    {
+        animator.SetBool("IsLightAttacking", false);
+    }
+
+    // Called using an Animation Event at the end of the heavy attack.
+    public void EndHeavyAttack()
+    {
+        animator.SetBool("IsHeavyAttacking", false);
     }
 }
